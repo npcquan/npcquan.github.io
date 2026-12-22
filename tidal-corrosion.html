@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Case study of a COMSOL simulation of steel pile corrosion in a tidal zone: the scaling correction, seven models, verification checks, oxygen and pH fields, results and limits.">
 <meta name="description" content="A verified COMSOL model of steel corrosion in the tidal zone: scaling, time of wetness and corrosion products.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..640&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <style>
@@ -20,7 +20,7 @@
 @media(max-width:600px){.models thead{display:none}.models tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.models td{display:block;border:0;padding:2px 0}}
 </style>
 <header class="sea hd"><div class="in">
-<nav aria-label="Main"><a href="../index.html">Quan Nguyen-Pham-Cao</a><a href="#scaling">Scaling</a><a href="#models">Models</a><a href="#verification">Verification</a><a href="#results">Results</a><a href="#limits">Limits</a></nav>
+<nav aria-label="Main"><a href="index.html">Quan Nguyen-Pham-Cao</a><a href="#scaling">Scaling</a><a href="#models">Models</a><a href="#verification">Verification</a><a href="#results">Results</a><a href="#limits">Limits</a></nav>
 <h1>Why do steel piles corrode fastest where the tide comes and goes?</h1>
 <p>Port piles do not lose metal evenly. Field data from Phu My port in Vietnam show two peaks inside the tidal zone. I built seven finite-element models in COMSOL Multiphysics to test which mechanisms could produce them.</p>
 <p>MSc thesis, HCMUT, December 2026. Supervisor: Dr. Vu Anh Quang. The work extends a tidal model developed earlier by the research group.</p>
@@ -47,7 +47,7 @@
 <p>The correction makes diffusion and ion mobility anisotropic, dividing the vertical terms by the square of the scale factor:</p>
 <p class="eq">D<sub>y</sub> = D / N<sup>2</sup> , &nbsp; u<sub>y</sub> = u / N<sup>2</sup> , &nbsp; N <i>= 1000</i></p>
 <p>With it, the small model stays within 0.017 mm/year of the full-scale solution (RMS 0.003 across the tidal zone). Without it, the immersed corrosion rate is 17 % too high.</p></div>
-<figure><img src="../assets/img/scaling-verification.png" width="1224" height="918" alt="Corrosion rate against height for three models; the corrected scale model overlaps the full-scale model"><figcaption>Cycle-averaged corrosion rate with height. The corrected model and the full-scale reference lie on top of each other.</figcaption></figure>
+<figure><img src="scaling-verification.png" width="1224" height="918" alt="Corrosion rate against height for three models; the corrected scale model overlaps the full-scale model"><figcaption>Cycle-averaged corrosion rate with height. The corrected model and the full-scale reference lie on top of each other.</figcaption></figure>
 </div></section>
 <section id="models"><div class="in one"><h2>Seven models, one change at a time</h2>
 <table class="models"><thead><tr><th>Model</th><th>What it adds</th><th>What it showed</th></tr></thead><tbody>
@@ -68,13 +68,13 @@
 </tbody></table></div></section>
 <section id="results"><div class="in one"><h2>In the model, the film left by the tide decides where steel is lost</h2>
 <p>When the tide drops, the film left on the steel is thin, so oxygen crosses it quickly. The longer it lasts, the more metal is lost there.</p>
-<figure><img src="../assets/img/o2-field-tidal-cycle.png" width="1980" height="1152" alt="Thirteen snapshots of dissolved oxygen over the tidal cycle; a thin film stays on the steel up to high water after the tide falls"><figcaption>Dissolved oxygen in model 5, every two hours (T = 24 h), in the COMSOL Rainbow colour table. Steel is at the left edge of each strip and dark red is air. This is the limiting case where the film never dries, so once the tide has reached high water the film stays up to that level.</figcaption></figure>
-<div class="sp" style="margin-top:56px"><figure><img src="../assets/img/corrosion-profiles.png" width="1224" height="918" alt="Corrosion rate with height for four assumptions about surface wetness"><figcaption>The same physics with four assumptions about how long the steel stays wet.</figcaption></figure>
+<figure><img src="o2-field-tidal-cycle.png" width="1980" height="1152" alt="Thirteen snapshots of dissolved oxygen over the tidal cycle; a thin film stays on the steel up to high water after the tide falls"><figcaption>Dissolved oxygen in model 5, every two hours (T = 24 h), in the COMSOL Rainbow colour table. Steel is at the left edge of each strip and dark red is air. This is the limiting case where the film never dries, so once the tide has reached high water the film stays up to that level.</figcaption></figure>
+<div class="sp" style="margin-top:56px"><figure><img src="corrosion-profiles.png" width="1224" height="918" alt="Corrosion rate with height for four assumptions about surface wetness"><figcaption>The same physics with four assumptions about how long the steel stays wet.</figcaption></figure>
 <div><p>With a calibrated drying time, the model reproduces two peaks close to the field positions. That shows wetness <em>could</em> explain them. It is a fit, not a validation.</p><p>With drying time estimated from five years of sea-level and humidity data, the upper peak appears without fitting. The peak near low water does not, so another moisture source or a mechanism such as microbial corrosion is probably needed.</p></div></div>
-<figure style="margin-top:56px"><img src="../assets/img/ph-field-tidal-cycle.png" width="1980" height="1152" alt="Thirteen snapshots of pH over the tidal cycle, highest just below the water surface at the steel"><figcaption>pH in model 4; air is shown as 7. Oxygen reduction makes the water at the steel alkaline, about 9.6 at depth and up to 10.6 just under the surface.</figcaption></figure></div></section>
+<figure style="margin-top:56px"><img src="ph-field-tidal-cycle.png" width="1980" height="1152" alt="Thirteen snapshots of pH over the tidal cycle, highest just below the water surface at the steel"><figcaption>pH in model 4; air is shown as 7. Oxygen reduction makes the water at the steel alkaline, about 9.6 at depth and up to 10.6 just under the surface.</figcaption></figure></div></section>
 <section id="limits" class="foam"><div class="in one"><h2>What the model cannot say</h2>
 <ul style="max-width:76ch;padding-left:1.2em"><li>It covers a single idealised tide. Rates in mm/year are scaled up from one cycle, so they are for comparing models, not for predicting service life.</li><li>In models 6 and 7 the rule for the film gives each height the right total wet time, but it can place the film too late after the water leaves. The film edge then rises for a while as the tide falls, which is not physical. The next version should track the time since each height was last exposed.</li><li>There is no independent measurement of how long real piles stay wet.</li><li>Only Fe(OH)₂ is considered, and the layer growth law needs a stricter mass balance before multi-cycle runs.</li><li>The scaling correction was checked against full scale for the base case, not for models 4 to 7.</li></ul>
 <p style="margin-top:28px">Next steps: couple the precipitation chemistry with the residual film over many tides, add microbial corrosion near low water, and measure wetness on a real pile.</p></div></section>
 </main>
-<footer id="contact"><div class="in"><h2>Questions about this work?</h2><p class="big"><a href="mailto:nguyenphamcaoquan@gmail.com">nguyenphamcaoquan@gmail.com</a></p><p><a href="../index.html">Back to all work</a></p></div></footer>
+<footer id="contact"><div class="in"><h2>Questions about this work?</h2><p class="big"><a href="mailto:nguyenphamcaoquan@gmail.com">nguyenphamcaoquan@gmail.com</a></p><p><a href="index.html">Back to all work</a></p></div></footer>
 </body></html>

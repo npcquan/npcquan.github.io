@@ -1,17 +1,17 @@
 // Injection-moulding studies. A study appears on the site only when published is true.
-// Put images in assets/img/ and fill in only numbers read from your own Moldex3D runs.
+// Put images in  and fill in only numbers read from your own Moldex3D runs.
 window.STUDIES = [
   { published: false, title: 'Gate location on a thin-wall enclosure', material: 'ABS',
     question: 'Where should the gate go so that weld lines stay away from the screw bosses and the display window?',
-    image: 'assets/img/enclosure-weld-lines.png', alt: 'Weld lines for the three gate options',
+    image: 'enclosure-weld-lines.png', alt: 'Weld lines for the three gate options',
     result: '', decision: '', repo: '' },
   { published: false, title: 'Cooling layout and warpage of a lid', material: 'PP',
     question: 'How much warpage and cycle time does a better cooling layout save on a flat part?',
-    image: 'assets/img/lid-warpage.png', alt: 'Z displacement for the three cooling layouts',
+    image: 'lid-warpage.png', alt: 'Z displacement for the three cooling layouts',
     result: '', decision: '', repo: '' },
   { published: false, title: 'Fibre orientation in a glass-filled bracket', material: 'PA66-GF30',
     question: 'How does gate position change fibre alignment at the loaded corner?',
-    image: 'assets/img/bracket-fibres.png', alt: 'Fibre orientation for the two gate options',
+    image: 'bracket-fibres.png', alt: 'Fibre orientation for the two gate options',
     result: '', decision: '', repo: '' }
 ];
 {
