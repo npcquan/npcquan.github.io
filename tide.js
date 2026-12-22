@@ -1,0 +1,75 @@
+// Interactive tidal-corrosion plot in the style of the COMSOL graphics window.
+// Data: assets/tide-data.js (13 saved time steps exported from COMSOL).
+{
+  const D = window.TIDE, root = document.getElementById('tide');
+  const cv = root.querySelector('canvas'), g = cv.getContext('2d');
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('.play'), read = root.querySelector('.read');
+  const lut = D.lut.match(/../g).map(h => parseInt(h, 16)); // COMSOL "Rainbow", 256 steps
+  const frames = {}, BLACK = '#000', RATE = '#b03f0c', GREY = '#6f7f84';
+  let mode = 'film', step = 0, timer = 0, hover = null, geo;
+
+  const load = k => new Promise(ok => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      const q = c.getContext('2d', { willReadFrequently: true }); q.drawImage(im, 0, 0);
+      const d = q.getImageData(0, 0, im.width, im.height), a = d.data;
+      for (let i = 0; i < a.length; i += 4) { const v = a[i] * 3; a[i] = lut[v]; a[i + 1] = lut[v + 1]; a[i + 2] = lut[v + 2]; }
+      q.putImageData(d, 0, 0); frames[k] = c; ok();
+    };
+    im.src = D.img[k];
+  });
+  const at = (k, y) => { const a = D.cr[k], i = Math.max(1, a.findIndex(p => p[0] >= y)); const [y0, c0] = a[i - 1], [y1, c1] = a[i]; return c0 + (c1 - c0) * (y - y0) / (y1 - y0); };
+
+  function draw() {
+    const w = cv.clientWidth, h = cv.clientHeight, r = devicePixelRatio || 1;
+    if (!w || !frames[mode]) return;
+    cv.width = w * r; cv.height = h * r; g.setTransform(r, 0, 0, r, 0, 0);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    const small = w < 480; g.font = `${small ? 12 : 13}px "DejaVu Sans", Verdana, Geneva, sans-serif`; g.textBaseline = 'middle';
+    const text = (s, x, y, al = 'left') => { g.textAlign = al; g.fillStyle = BLACK; g.fillText(s, x, y); };
+    const top = 40, bot = h - 34, fx = small ? 34 : 48, fw = Math.round((bot - top) / 18); // same 0.5 : 9 proportions as the COMSOL geometry
+    const title = small ? 'O₂ (mol/m³)' : 'O₂ concentration (mol/m³)';
+    const bx = fx + fw + (small ? 14 : 26), bw = small ? 7 : 9, cx = Math.max(bx + bw + (small ? 44 : 58), fx + g.measureText(title).width + 24), cw = w - cx - 14;
+    const Y = v => bot - (v - D.ymin) / (D.ymax - D.ymin) * (bot - top), X = v => cx + v / 1.4 * cw;
+    geo = { inv: p => D.ymin + (bot - p) / (bot - top) * (D.ymax - D.ymin) };
+    // concentration field
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.drawImage(frames[mode], step * D.cols, 0, D.cols, D.rows, fx, top, fw, bot - top);
+    g.strokeStyle = BLACK; g.lineWidth = 1; g.strokeRect(fx + .5, top + .5, fw - 1, bot - top - 1);
+    // colour bar
+    for (let i = 0; i < 256; i++) { g.fillStyle = `rgb(${lut[i * 3]},${lut[i * 3 + 1]},${lut[i * 3 + 2]})`; g.fillRect(bx, bot - (i + 1) / 256 * (bot - top), bw, (bot - top) / 256 + 1); }
+    g.strokeRect(bx + .5, top + .5, bw - 1, bot - top - 1);
+    for (const v of [0, .05, .1, .15, .2, .25]) { const y = bot - v / D.cmax * (bot - top); text(String(v), bx + bw + 5, y); }
+    // profile frame
+    g.strokeStyle = BLACK; g.strokeRect(cx + .5, top + .5, cw, bot - top - 1);
+    for (const v of [-4, -2, 0, 2, 4]) { text(String(v), fx - 6, Y(v), 'right'); g.beginPath(); g.moveTo(cx, Y(v)); g.lineTo(cx + 5, Y(v)); g.stroke(); }
+    for (const v of [0, .5, 1]) { text(String(v), X(v), bot + 13, 'center'); g.beginPath(); g.moveTo(X(v), bot); g.lineTo(X(v), bot - 5); g.stroke(); }
+    // high and low water
+    g.setLineDash([2, 3]); g.lineWidth = 1.4;
+    for (const v of [0, 3.5]) { g.beginPath(); g.moveTo(fx, Y(v)); g.lineTo(fx + fw, Y(v)); g.moveTo(cx, Y(v)); g.lineTo(cx + cw, Y(v)); g.stroke(); }
+    g.setLineDash([]); text('High water', cx + cw - 5, Y(3.5) - 11, 'right'); text('Low water', cx + cw - 5, Y(0) + 12, 'right');
+    const line = (k, col, lw) => { g.beginPath(); D.cr[k].forEach(([y, c], i) => i ? g.lineTo(X(c), Y(y)) : g.moveTo(X(c), Y(y))); g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke(); };
+    if (mode === 'film') { line('m3', GREY, 1.6); line('m5', RATE, 2.6); } else line('m3', RATE, 2.6);
+    // current water level
+    const wy = Y(D.water[step]); g.fillStyle = BLACK; g.beginPath(); g.moveTo(fx - 1, wy); g.lineTo(fx - 9, wy - 5); g.lineTo(fx - 9, wy + 5); g.fill();
+    text(`Time=${step * 2} h`, fx, 12); text(title, fx, 28);
+    text(small ? 'Corrosion rate' : 'Corrosion rate, cycle average', cx, 12); text('(mm/year)', cx, 28);
+    text('m', fx - 6, 28, 'right'); text('0.5 mm', fx + fw / 2, bot + 13, 'center');
+    if (hover !== null) {
+      const k = mode === 'film' ? 'm5' : 'm3', c = at(k, hover);
+      g.fillStyle = RATE; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(X(c), Y(hover), 6, 0, 7); g.fill(); g.stroke();
+      read.textContent = `${hover.toFixed(1)} m: ${c.toFixed(2)} mm/year`;
+    } else read.textContent = `Hour ${step * 2} of 24, water ${D.water[step].toFixed(1)} m above low water`;
+    range.setAttribute('aria-valuetext', `hour ${step * 2}`);
+  }
+  const set = i => { step = i; range.value = i; draw(); };
+  const run = on => { clearInterval(timer); timer = on ? setInterval(() => set((step + 1) % 13), 900) : 0; play.textContent = on ? 'Pause' : 'Play'; };
+  play.onclick = () => run(!timer);
+  range.oninput = () => { run(false); set(+range.value); };
+  root.querySelectorAll('input[name=film]').forEach(e => e.onchange = () => { mode = e.value; draw(); });
+  const move = e => { const y = geo?.inv(e.offsetY); hover = y >= D.ymin && y <= 4 ? y : null; draw(); };
+  cv.onpointermove = move; cv.onpointerdown = move; cv.onpointerleave = () => { hover = null; draw(); };
+  const ro = new ResizeObserver(draw); ro.observe(cv);
+  Promise.all([load('film'), load('base')]).then(() => { set(6); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) run(true); });
+}

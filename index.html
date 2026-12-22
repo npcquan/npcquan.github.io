@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quan Nguyen-Pham-Cao, materials engineer</title>
+<meta name="claude:search" content="Portfolio of Quan Nguyen-Pham-Cao, a materials engineer working on polymers, corrosion and multiphysics simulation. Opens on an interactive tidal corrosion model: move the tide and see oxygen and corrosion rate along a steel pile. Also lists news, research, publications and experience.">
+<meta name="description" content="Materials engineer in Ho Chi Minh City. COMSOL multiphysics, corrosion, polymers and composites.">
+<meta property="og:title" content="Quan Nguyen-Pham-Cao, materials engineer">
+<meta property="og:description" content="Multiphysics simulation, corrosion, polymers and composites.">
+<meta property="og:image" content="https://npcquan.github.io/assets/img/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a4656'/%3E%3Cpath d='M0 20q8-6 16 0t16 0v12H0z' fill='%237cc6d0'/%3E%3Crect x='12' width='8' height='32' fill='%23ff9a55'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..640&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<style>
+.hero{padding-block:0 clamp(40px,5vw,64px)}
+.hero .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(16px,2.5vw,36px)}
+.hero .lead{font-size:clamp(19px,1.9vw,23px);line-height:1.45;margin:22px 0 14px;max-width:34ch}
+.id{display:flex;gap:20px;align-items:center}.id img{width:clamp(88px,8.4vw,116px);height:auto;border-radius:3px;flex:none}.id p{margin:8px 0 0;font-size:18px}.hero h1{font-size:clamp(27px,2.35vw,32px)}button.btn{font:inherit;font-weight:620;border:0;cursor:pointer}.hero h1 span{white-space:nowrap}@media(max-width:380px){.hero h1{font-size:23px}.id{gap:14px}.id img{width:72px}}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+#tide canvas{width:100%;height:clamp(400px,42vw,500px);display:block;border-radius:3px;touch-action:pan-y;cursor:crosshair}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:6px}
+.ctl button{font:inherit;font-weight:620;min-width:86px;min-height:44px;border:0;border-radius:3px;background:var(--glow);color:var(--deep);cursor:pointer}
+.ctl input[type=range]{flex:1 1 180px;height:44px;accent-color:var(--glow)}
+.ctl label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.ctl input[type=radio]{accent-color:var(--glow);width:18px;height:18px}
+.read{margin:0;font-size:16px;font-variant-numeric:tabular-nums;flex:1 1 230px}
+.cap{font-size:16px;margin:10px 0 0;max-width:66ch}
+@media(max-width:900px){.hero .cols{grid-template-columns:minmax(0,1fr)}.hero .lead{max-width:48ch}}
+</style>
+<header class="sea hero"><div class="in">
+<nav aria-label="Main"><a href="#about">Quan Nguyen-Pham-Cao</a><a href="#research">Research</a><a href="#moulding" id="nav-moulding" hidden>Moulding</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#degrees">Degrees</a><a href="#contact">Contact</a></nav>
+<div class="cols" id="about">
+<div>
+<div class="id"><img src="assets/img/portrait.jpg" width="551" height="800" alt="Portrait of Quan Nguyen-Pham-Cao"><div><h1>Quan <span>Nguyen-Pham-Cao</span></h1><p>Nguyễn Phạm Cao Quân</p></div></div>
+<p class="lead">I model how steel corrodes in seawater, and I work on polymers, coatings and composites.</p>
+<p>MSc candidate in Materials Engineering at Ho Chi Minh City University of Technology (HCMUT). Five-year engineering degree in Polymers and Composites, PFIEV programme (2024).</p>
+<p>Open to PhD positions and engineering roles in materials, polymer processing and simulation.</p>
+<div class="acts"><a class="btn" id="cv" href="assets/Quan_Nguyen-Pham-Cao_CV.pdf">Open my CV (PDF)</a><button class="btn line copy" type="button" data-copy="nguyenphamcaoquan@gmail.com">Copy email</button><a class="btn line" href="https://orcid.org/0009-0005-4274-0546">ORCID</a></div>
+</div>
+<div id="tide">
+<canvas role="img" aria-label="Oxygen in the water next to a steel pile over one tidal cycle, beside the corrosion rate at each height. When a water film stays on the steel, the corrosion rate rises to 1.26 millimetres per year just below high water."></canvas>
+<div class="ctl"><button class="play" type="button">Pause</button><input type="range" id="hour" min="0" max="12" step="1" value="6" aria-label="Time in the tidal cycle"></div>
+<div class="ctl"><p class="read"></p><label><input type="radio" name="film" value="film" id="f1" checked>Film never dries</label><label><input type="radio" name="film" value="base" id="f0">No film</label></div>
+<p class="cap">A steel port pile in the tide, from my MSc thesis. If the water film left by the falling tide never dries, the corrosion rate just below high water reaches 1.26 mm/year, against 0.56 below the water.</p>
+</div>
+</div></div></header>
+<main>
+<style>
+.nums{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:0 0 56px;padding:0}.nums li{font-size:16px;line-height:1.35}.nums b{display:block;font-size:clamp(34px,4vw,50px);font-weight:620;line-height:1.1;color:var(--rust)}
+.news h2,#research h2{margin-bottom:18px}
+.lead-art{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,3.5vw,48px);align-items:center;margin:26px 0 56px}.lead-art h3{font-size:clamp(23px,2.3vw,29px);margin-bottom:14px}
+.arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(28px,5vw,72px)}.arts article{border-top:2px solid var(--sea);padding-top:18px}.arts h3,.bike h3{margin-bottom:8px}.bike{border-top:2px solid var(--sea);padding-top:24px;margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px)}.bike figure img{margin:0}.bike ol{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:16px;font-size:16px}.bike li{flex:var(--r) 1 calc(var(--r)*190px)}.bike img{width:100%;height:auto;margin-bottom:8px}.arts p{margin:0}.arts .pic{display:flex;gap:24px;align-items:flex-start}.pic img{height:clamp(300px,29vw,380px);width:auto;flex:none}@media(max-width:560px){.arts .pic{display:block}.pic img{height:auto;max-height:78vh;max-width:100%;margin-bottom:14px}}
+@media(max-width:860px){.nums{gap:14px}.lead-art,.arts{grid-template-columns:minmax(0,1fr)}.bike{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#experience .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,72px)}
+#experience img{width:100%;margin-top:26px}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 28px;padding-block:18px;border-bottom:1px solid var(--line)}.tl li:first-child{padding-top:6px}.tl p{margin:4px 0 0}.tl span{color:var(--soft)}
+@media(max-width:760px){#experience .in{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}#experience img{width:100%}}
+.pubs{list-style:none;margin:14px 0 0;padding:0}.pubs li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;padding-block:18px;border-top:1px solid #a9cdca}.pubs h4{margin:0 0 4px;font-size:18px;font-weight:620;line-height:1.35;max-width:74ch}.pubs p{margin:0;font-size:16px}.pubs .n{color:var(--soft)}#publications h3{margin-top:38px}
+</style>
+<section class="news"><div class="in">
+<ul class="nums"><li><b>4</b>papers</li><li><b>2</b>conference talks</li><li><b>7</b>COMSOL models in my thesis</li></ul>
+<h2>News</h2><ul class="tl">
+<li><span>Latest</span><p>Article on hydrogen from Al6061 aluminium waste in <i>Energy Advances</i>, 2027 <a href="#pub-4">[4]</a>.</p></li>
+<li><span>Dec 2026</span><p>Completed the manuscript of my MSc thesis on tidal corrosion of steel piles.</p></li>
+<li><span>2026</span><p>Article on copper removal with pineapple-leaf composites published in <i>Results in Engineering</i> <a href="#pub-2">[2]</a>.</p></li>
+<li><span>Apr–Jun 2025</span><p>Research internship at Feng Chia University, Taiwan.</p></li></ul></div></section>
+<section id="research" class="foam"><div class="in">
+<h2>Research</h2>
+<article class="lead-art"><figure><a href="projects/tidal-corrosion.html"><img src="assets/img/o2-field-tidal-cycle.png" width="1980" height="1152" alt="COMSOL plot of dissolved oxygen beside a steel pile at thirteen times in a tidal cycle. A thin film of water stays on the steel after the tide falls."></a><figcaption>COMSOL result: dissolved oxygen within 0.5 mm of the steel through one tide. Limiting case: the film left on the steel by the falling tide never dries.</figcaption></figure>
+<div><h3>Corrosion of steel piles in the tide</h3>
+<p>Port piles lose metal unevenly. I built seven COMSOL models that couple electrode kinetics, ion and oxygen transport and a moving water surface to find out why.</p>
+<p>I also corrected the usual 1:1000 scale model. Its error below the water was 17 %. After the correction, the largest difference from full scale is 0.017 mm/year.</p>
+<p><a class="more" href="projects/tidal-corrosion.html">Method, verification and limits</a></p></div></article>
+<div class="arts">
+<article class="pic"><img src="assets/img/polybenzoxazine.jpg" width="576" height="1280" loading="lazy" alt="Three small metal plates with a glossy deep red coating, held in a glass dish"><div><h3>Coatings from natural resources</h3><p>My engineering thesis developed bio-based polybenzoxazine coatings that protect metal from corrosion at high temperature. It was graded 8.90/10 by Vietnamese and French committees.</p></div></article>
+<article class="pic"><img src="assets/img/rubber-mill.jpg" width="436" height="582" loading="lazy" alt="Feeding a band of pale rubber on a two-roll mill"><div><h3>Self-healing rubber</h3><p>I studied how temperature and the disulfide/polysulfide ratio change the healing of natural rubber, from mixing on the two-roll mill to testing.</p></div></article><article><h3>Hydrogen and clean water from waste</h3><p>With Dr. Gia Hong Tran, I contributed to studies on hydrogen from aluminium scrap and on copper removal with pineapple-leaf composites, where I did the surface FTIR and SEM. Papers: <a href="#pub-4">[4]</a> <a href="#pub-3">[3]</a> <a href="#pub-2">[2]</a></p></article>
+<article><h3>Porous polymers that harvest energy</h3><p>PEG–PMMA blends with a nanosponge structure for triboelectric nanogenerators. I worked on sample fabrication and measurements. Paper: <a href="#pub-1">[1]</a></p></article>
+
+</div>
+<article class="bike"><figure><img src="assets/img/bike-finished.jpg" width="854" height="1280" loading="lazy" alt="Riding the finished black electric-assist bicycle with the carbon-fibre frame"></figure><div><h3>Carbon-fibre frame for an electric-assist bicycle</h3><p>With a team of four, I built a Z-shaped frame by hand lay-up of carbon fibre and epoxy over a foam core, then assembled it into a working bicycle. My grade for the Polymer Composite course was 9.0/10.</p>
+<ol><li style="--r:0.751"><img src="assets/img/bike-1-foam.jpg" width="404" height="538" loading="lazy" alt="Shaping the green foam core by hand">Shape the foam core</li><li style="--r:1.608"><img src="assets/img/bike-2-carbon.jpg" width="312" height="194" loading="lazy" alt="Black frame after carbon-fibre lay-up">Lay up carbon fibre and epoxy</li><li style="--r:0.750"><img src="assets/img/bike-3-putty.jpg" width="449" height="599" loading="lazy" alt="Frame coated in pale putty">Coat with putty and sand</li><li style="--r:0.700"><img src="assets/img/bike-4-paint.jpg" width="532" height="760" loading="lazy" alt="Glossy dark red painted frame">Paint</li></ol></div></article>
+</div></section>
+<section id="moulding" class="foam" hidden><div class="in"><style>.studies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;margin-top:32px}.studies img{width:100%;margin-bottom:16px}.studies h3{margin-bottom:8px}</style>
+<h2>Injection moulding studies in Moldex3D</h2><div class="studies"></div></div></section>
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,90px)}
+.two h2{font-size:clamp(25px,2.8vw,34px);margin-bottom:22px}.two dl{margin:0}.two dt{font-weight:640}.two dd{margin:2px 0 20px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sea"><div class="in two">
+<div><h2>For a research group</h2><dl>
+<dt>Coupled models</dt><dd>Electrochemistry, ion and oxygen transport, moving interfaces and growing layers in COMSOL.</dd>
+<dt>Verification habits</dt><dd>Current balance, mass conservation, analytical limits and a full-scale reference before any conclusion.</dd>
+<dt>Lab work</dt><dd>ATR-FTIR, SEM/EDX, mechanical testing, rubber mixing and Mooney viscometry.</dd>
+<dt>Working across borders</dt><dd>Five-year PFIEV degree with the EUR-ACE Master label, a research stay in Taiwan, English and French.</dd></dl></div>
+<div><h2>For an engineering team</h2><dl>
+<dt>Factory experience</dt><dd>Two months in industrialisation at Michelin, improving the process capability (Cpk) of a production line.</dd>
+<dt>Design and simulation</dt><dd>SolidWorks CAD, Simulation (FEA) and Flow Simulation (CFD, heat transfer), AutoCAD, COMSOL.</dd>
+<dt>Polymers and composites</dt><dd>Rubber compounding, carbon-fibre epoxy parts, coatings and materials selection with Granta EduPack.</dd>
+<dt>Data and experiments</dt><dd>Design of experiments, Minitab, R and Origin.</dd></dl></div>
+</div></section>
+
+<section id="publications" class="foam"><div class="in"><h2>Publications</h2><h3>Papers</h3><ol class="pubs"><li id="pub-4"><span class="n">[4]</span><div><h4>Hydrogen generation from Al6061 aluminum waste via low-concentration alkaline hydrolysis</h4><p>G.H. Tran, H.Q. Ha, H.N.Q. Phan, D. Richards, <b>N.P.C. Quan</b>, T.H.H. Phan, D.P. Nguyen, P.-A. Le, H.-J. Leu</p><p><i>Energy Advances</i>, 2027</p><p class="lk"><a href="https://doi.org/10.1039/D6YA00296J">doi:10.1039/D6YA00296J</a></p></div></li><li id="pub-3"><span class="n">[3]</span><div><h4>Reutilization of aluminum waste for hydrogen generation via hydrolysis in low alkaline concentration</h4><p>G.H. Tran, H.Q. Ha, A.Q. Pham, H.N.Q. Phan, D. Richards, <b>N.P.C. Quan</b>, J.H. Leu</p><p><i>SSRN Electronic Journal</i>, 2026</p><p class="lk"><a href="https://doi.org/10.2139/ssrn.6749756">doi:10.2139/ssrn.6749756</a></p></div></li><li id="pub-2"><span class="n">[2]</span><div><h4>Removal of copper (II) heavy metal ions in aqueous solution via adsorption method using composite materials derived from pineapple crown leaves</h4><p>H.T. Lai, G. Hong-Tran, H.J. Leu, H.Q. Ha, <b>Q.C.P. Nguyen</b></p><p><i>Results in Engineering</i>, 113587, 2026</p><p class="lk"><a href="https://doi.org/10.1016/j.rineng.2026.113587">doi:10.1016/j.rineng.2026.113587</a></p></div></li><li id="pub-1"><span class="n">[1]</span><div><h4>Large-scale fabrication of polyethylene glycol–poly(methyl methacrylate) blend with nanosponge-porous structure for high performance bio-triboelectric nanogenerator</h4><p>Y.L. Nguyen, G.H. Nguyen Hoang, A.Q. Pham, <b>P.C.Q. Nguyen</b>, T.H. Le, T.L.T. Nguyen, V.K. Tran, T.K. Pham, T.V. Bui</p><p><i>VNUHCM Journal of Engineering and Technology</i>, 5(3), 1614–1621, 2022</p><p class="lk"><a href="https://doi.org/10.32508/stdjet.v5i3.1024">doi:10.32508/stdjet.v5i3.1024</a></p></div></li></ol><h3>Conference talks</h3><ol class="pubs"><li><span class="n">2024</span><div><h4>Polybenzoxazine coatings derived from natural resources for corrosion protection in high-temperature conditions</h4><p>1st Korea–Vietnam Conference, HCMUT</p></div></li><li><span class="n">2022</span><div><h4>Large-scale fabrication of PEG–PMMA blend with nanosponge porous structure for high performance bio-triboelectric nanogenerator</h4><p>Scientific Research Conference of PFIEV-HCM Students, HCMUT</p></div></li></ol></div></section>
+<section id="experience"><div class="in">
+<div><h2>Experience and education</h2><figure><img src="assets/img/lab-work.jpg" width="773" height="582" loading="lazy" alt="In a lab coat, adjusting an optical instrument on a stand"><figcaption>Laboratory work at HCMUT.</figcaption></figure></div>
+<ul class="tl">
+<li><span>2025 to now</span><div><h3>MSc in Materials Engineering, HCMUT</h3><p>Ho Chi Minh City University of Technology, VNU-HCM. GPA 8.43/10. Thesis on tidal corrosion, supervised by Dr. Vu Anh Quang.</p></div></li>
+<li><span>Apr–Jun 2025</span><div><h3>Research intern, Feng Chia University</h3><p>Applied Nanocomposite and Nanophotonic Lab, Taichung, Taiwan.</p></div></li>
+<li><span>Jul–Aug 2023</span><div><h3>Intern, Michelin</h3><p>Industrialisation Department, Beyond Road business line, Binh Duong, Vietnam.</p></div></li>
+<li><span>2019–2024</span><div><h3>Engineering degree in Polymers and Composites, HCMUT</h3><p>PFIEV programme (Bac + 5), accredited by the French CTI with the EUR-ACE Master label.</p></div></li>
+<li><span>Languages</span><div><p style="margin:0">Vietnamese (native), English (TOEIC 885, VSTEP level 4), French (DELF B1).</p></div></li>
+</ul></div></section>
+<section id="degrees"><style>
+.deg{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:36px 24px}.deg li{flex:var(--r) 1 calc(var(--r)*225px)}
+.deg button{display:block;width:100%;padding:0;border:1px solid var(--line);background:#eef3f3;cursor:zoom-in}.deg img{width:100%;height:auto}.deg h3{font-size:18px;margin:12px 0 4px}.deg p{margin:0;font-size:16px}
+#view{border:0;padding:0;max-width:min(96vw,1500px);max-height:94vh;overflow:auto;background:#fff}#view::backdrop{background:#062f3dd9}#view img{width:100%}#view button{position:sticky;top:0;float:right;font:inherit;font-weight:620;min-height:44px;padding:0 18px;border:0;background:var(--glow);color:var(--deep);cursor:pointer}
+@media(max-width:760px){.deg li{flex:1 1 100%}}
+</style><div class="in"><h2>Degrees and certificates</h2><p style="margin-top:14px">ID and registration numbers, birth details, signatures and seals are covered. Originals are available on request.</p><ul class="deg"><li style="--r:1.414"><button type="button" data-full="assets/img/degrees/engineering-degree.jpg"><img src="assets/img/degrees/engineering-degree.jpg" width="1500" height="1061" loading="lazy" alt="Engineering degree, PFIEV programme, with personal details covered"></button><h3>Engineering degree, PFIEV programme</h3><p>HCMUT, August 2024. Polymers and Composites, classification Good (Bien).</p></li><li style="--r:1.413"><button type="button" data-full="assets/img/degrees/diploma-supplement-1.jpg"><img src="assets/img/degrees/diploma-supplement-1.jpg" width="2000" height="1415" loading="lazy" alt="Diploma supplement, page 1, with personal details covered"></button><h3>Diploma supplement, page 1</h3><p>Programme description and course results.</p></li><li style="--r:0.704"><button type="button" data-full="assets/img/degrees/diploma-supplement-2.jpg"><img src="assets/img/degrees/diploma-supplement-2.jpg" width="1500" height="2131" loading="lazy" alt="Diploma supplement, page 2, with personal details covered"></button><h3>Diploma supplement, page 2</h3><p>Projects, internships and thesis (8.90/10).</p></li><li style="--r:0.732"><button type="button" data-full="assets/img/degrees/toeic.jpg"><img src="assets/img/degrees/toeic.jpg" width="1200" height="1640" loading="lazy" alt="TOEIC 885, with personal details covered"></button><h3>TOEIC 885</h3><p>Listening 435, reading 450. May 2026.</p></li><li style="--r:1.429"><button type="button" data-full="assets/img/degrees/vstep.jpg"><img src="assets/img/degrees/vstep.jpg" width="1500" height="1050" loading="lazy" alt="VSTEP level 4 in English, with personal details covered"></button><h3>VSTEP level 4 in English</h3><p>University of Social Sciences and Humanities, July 2026. Equivalent to CEFR B2.</p></li><li style="--r:1.414"><button type="button" data-full="assets/img/degrees/delf-b1.jpg"><img src="assets/img/degrees/delf-b1.jpg" width="1500" height="1061" loading="lazy" alt="DELF B1 in French, with personal details covered"></button><h3>DELF B1 in French</h3><p>France Éducation international, May 2023.</p></li><li style="--r:1.414"><button type="button" data-full="assets/img/degrees/delf-b1-results.jpg"><img src="assets/img/degrees/delf-b1-results.jpg" width="1500" height="1061" loading="lazy" alt="DELF B1 results, with personal details covered"></button><h3>DELF B1 results</h3><p>68/100, including 24/25 in reading.</p></li></ul></div><dialog id="view" aria-label="Document"><button type="button">Close</button><img alt=""></dialog></section>
+</main>
+<footer id="contact"><div class="in"><h2>Contact</h2><p class="big"><a href="mailto:nguyenphamcaoquan@gmail.com">nguyenphamcaoquan@gmail.com</a></p><p><a href="https://orcid.org/0009-0005-4274-0546">ORCID 0009-0005-4274-0546</a></p><p>Ho Chi Minh City, Vietnam. References are available on request.</p></div></footer>
+<script>
+for (const b of document.querySelectorAll('[data-copy]')) b.onclick = async () => {
+  const label = b.textContent;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Email copied'; } catch { b.textContent = b.dataset.copy; }
+  setTimeout(() => b.textContent = label, 2500);
+};
+const view = document.getElementById('view'), full = view.querySelector('img');
+for (const b of document.querySelectorAll('[data-full]')) b.onclick = () => { full.src = b.dataset.full; full.alt = b.firstChild.alt; view.showModal(); };
+view.onclick = e => { if (e.target !== full) view.close(); };
+</script>
+<script src="assets/tide-data.js"></script>
+<script src="assets/tide.js"></script>
+<script src="assets/moldex3d.js"></script>
+</body></html>

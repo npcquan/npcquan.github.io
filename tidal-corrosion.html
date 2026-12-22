@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidal corrosion of steel piles</title>
+<meta name="claude:search" content="Case study of a COMSOL simulation of steel pile corrosion in a tidal zone: the scaling correction, seven models, verification checks, oxygen and pH fields, results and limits.">
+<meta name="description" content="A verified COMSOL model of steel corrosion in the tidal zone: scaling, time of wetness and corrosion products.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..640&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<style>
+.hd{padding-block:0 clamp(40px,5vw,68px)}.hd h1{max-width:19ch;margin:clamp(24px,4vw,52px) 0 22px}.hd p{font-size:clamp(18px,1.8vw,21px);line-height:1.5}
+.sp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}.sp h2,.one h2{margin-bottom:20px}
+.eq{font:italic 21px/1.6 "Cambria Math",Cambria,Georgia,serif;margin:20px 0;overflow-x:auto}.eq i{font-style:normal}
+.one figure{margin-top:30px}
+.ck td:nth-child(2){white-space:nowrap;font-weight:620;color:var(--rust)}
+@media(max-width:820px){.sp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.models thead{display:none}.models tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.models td{display:block;border:0;padding:2px 0}}
+</style>
+<header class="sea hd"><div class="in">
+<nav aria-label="Main"><a href="../index.html">Quan Nguyen-Pham-Cao</a><a href="#scaling">Scaling</a><a href="#models">Models</a><a href="#verification">Verification</a><a href="#results">Results</a><a href="#limits">Limits</a></nav>
+<h1>Why do steel piles corrode fastest where the tide comes and goes?</h1>
+<p>Port piles do not lose metal evenly. Field data from Phu My port in Vietnam show two peaks inside the tidal zone. I built seven finite-element models in COMSOL Multiphysics to test which mechanisms could produce them.</p>
+<p>MSc thesis, HCMUT, December 2026. Supervisor: Dr. Vu Anh Quang. The work extends a tidal model developed earlier by the research group.</p>
+</div></header>
+<main>
+<section><div class="in sp">
+<div><h2>The model</h2>
+<p>The model follows a 0.5 mm layer of seawater against the steel, 9 m tall at full scale, through one 24-hour tide.</p>
+<p>It solves electrode kinetics for iron dissolution and oxygen reduction, transport of dissolved oxygen and ions with electroneutrality, and a phase-field water surface that rises and falls.</p>
+<p>One of the models also solves Fe²⁺ hydrolysis, water dissociation and Fe(OH)₂ precipitation, with a layer that thickens as it forms. That chemistry follows Dr. Vu Anh Quang's doctoral work.</p></div>
+<figure><svg viewBox="0 0 560 400" role="img" aria-label="Sketch of the model: steel on the left, water up to the moving surface, air above, and seawater at bulk concentration on the right" style="width:100%;height:auto" font-family="Archivo,system-ui,sans-serif" font-size="16" fill="#12272d">
+<defs><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#aab5b7"/><path d="M0 0V10" stroke="#7b898c" stroke-width="3"/></pattern></defs>
+<rect x="110" y="30" width="270" height="330" fill="#f1efec"/><path d="M110 150H380V360H110z" fill="#7cc6d0"/><rect x="60" y="30" width="50" height="330" fill="url(#h)"/>
+<path d="M110 150H380" stroke="#0a4656" stroke-width="3"/><path d="M110 78h14q6 0 6 8v64h-20z" fill="#2a92ab"/>
+<path d="M350 118v-46m-7 10l7-12 7 12M350 182v46m-7-10l7 12 7-12" stroke="#0a4656" stroke-width="2.5" fill="none"/>
+<text x="85" y="20" text-anchor="middle">Steel</text><text x="245" y="58" text-anchor="middle">Air</text><text x="144" y="110">Residual film</text>
+<text x="395" y="142">Water surface</text><text x="395" y="162">(phase field)</text>
+<g stroke="#b03f0c" stroke-width="2.5" fill="none"><path d="M110 240h62m-10-7l12 7-12 7"/><path d="M182 300h-62m10-7l-12 7 12 7"/></g><text x="182" y="246">Fe → Fe²⁺ + 2e⁻</text><text x="192" y="306">O₂ reduced to OH⁻</text>
+<text x="395" y="272">Open sea side:</text><text x="395" y="292">bulk concentrations</text><path d="M110 376H380M110 370v12M380 370v12" stroke="#12272d" fill="none"/><text x="245" y="397" text-anchor="middle">0.5 mm diffusion layer</text></svg></figure>
+</div></section>
+<section id="scaling" class="foam"><div class="in sp">
+<div><h2>A shrunken model needs corrected physics</h2>
+<p>The real domain is 9 m tall and 0.5 mm wide, so earlier work shrank the height 1000 times. Doing only that makes vertical transport 1000² times too strong.</p>
+<p>The correction makes diffusion and ion mobility anisotropic, dividing the vertical terms by the square of the scale factor:</p>
+<p class="eq">D<sub>y</sub> = D / N<sup>2</sup> , &nbsp; u<sub>y</sub> = u / N<sup>2</sup> , &nbsp; N <i>= 1000</i></p>
+<p>With it, the small model stays within 0.017 mm/year of the full-scale solution (RMS 0.003 across the tidal zone). Without it, the immersed corrosion rate is 17 % too high.</p></div>
+<figure><img src="../assets/img/scaling-verification.png" width="1224" height="918" alt="Corrosion rate against height for three models; the corrected scale model overlaps the full-scale model"><figcaption>Cycle-averaged corrosion rate with height. The corrected model and the full-scale reference lie on top of each other.</figcaption></figure>
+</div></section>
+<section id="models"><div class="in one"><h2>Seven models, one change at a time</h2>
+<table class="models"><thead><tr><th>Model</th><th>What it adds</th><th>What it showed</th></tr></thead><tbody>
+<tr><td><b>1. Base, 1:1000</b></td><td>The group's tidal model with a 24 h sinusoidal tide</td><td>Overestimates corrosion below the water</td></tr>
+<tr><td><b>2. Full scale, 1:1</b></td><td>True height, no scaling</td><td>Reference solution</td></tr>
+<tr><td><b>3. Corrected 1:1000</b></td><td>Anisotropic diffusion and mobility</td><td>Matches the reference; used as the base for models 4 to 7</td></tr>
+<tr><td><b>4. Corrosion products</b></td><td>Hydrolysis and Fe(OH)₂ precipitation</td><td>The layer grows about 2 µm in 24 h and barely changes the profile</td></tr>
+<tr><td><b>5. Permanent film</b></td><td>Steel never dries</td><td>Rate rises with height, up to 1.26 mm/year</td></tr>
+<tr><td><b>6. Calibrated wetness</b></td><td>Drying time fitted by height</td><td>Two peaks: 0.83 and 0.61 mm/year</td></tr>
+<tr><td><b>7. Wetness from data</b></td><td>Drying time estimated from 2021–2025 sea level and humidity records</td><td>One broad peak, about 1.3 mm/year, near the upper field peak</td></tr>
+</tbody></table></div></section>
+<section id="verification" class="foam"><div class="in one"><h2>Checks before conclusions</h2>
+<table class="ck"><thead><tr><th>Check</th><th>Result</th><th>Applies to</th></tr></thead><tbody>
+<tr><td>Net electrode current, which should be zero</td><td>&lt; 10⁻⁹ A/m</td><td>All models</td></tr>
+<tr><td>Deep oxygen current over the theoretical limit of 0.48 A/m²</td><td>0.975–0.9997</td><td>All models</td></tr>
+<tr><td>Iron balance in solution</td><td>0.99996</td><td>Model 4</td></tr>
+<tr><td>Water dissociation, [H⁺][OH⁻]/K<sub>w</sub></td><td>1 ± 10⁻⁶</td><td>Model 4</td></tr>
+</tbody></table></div></section>
+<section id="results"><div class="in one"><h2>In the model, the film left by the tide decides where steel is lost</h2>
+<p>When the tide drops, the film left on the steel is thin, so oxygen crosses it quickly. The longer it lasts, the more metal is lost there.</p>
+<figure><img src="../assets/img/o2-field-tidal-cycle.png" width="1980" height="1152" alt="Thirteen snapshots of dissolved oxygen over the tidal cycle; a thin film stays on the steel up to high water after the tide falls"><figcaption>Dissolved oxygen in model 5, every two hours (T = 24 h), in the COMSOL Rainbow colour table. Steel is at the left edge of each strip and dark red is air. This is the limiting case where the film never dries, so once the tide has reached high water the film stays up to that level.</figcaption></figure>
+<div class="sp" style="margin-top:56px"><figure><img src="../assets/img/corrosion-profiles.png" width="1224" height="918" alt="Corrosion rate with height for four assumptions about surface wetness"><figcaption>The same physics with four assumptions about how long the steel stays wet.</figcaption></figure>
+<div><p>With a calibrated drying time, the model reproduces two peaks close to the field positions. That shows wetness <em>could</em> explain them. It is a fit, not a validation.</p><p>With drying time estimated from five years of sea-level and humidity data, the upper peak appears without fitting. The peak near low water does not, so another moisture source or a mechanism such as microbial corrosion is probably needed.</p></div></div>
+<figure style="margin-top:56px"><img src="../assets/img/ph-field-tidal-cycle.png" width="1980" height="1152" alt="Thirteen snapshots of pH over the tidal cycle, highest just below the water surface at the steel"><figcaption>pH in model 4; air is shown as 7. Oxygen reduction makes the water at the steel alkaline, about 9.6 at depth and up to 10.6 just under the surface.</figcaption></figure></div></section>
+<section id="limits" class="foam"><div class="in one"><h2>What the model cannot say</h2>
+<ul style="max-width:76ch;padding-left:1.2em"><li>It covers a single idealised tide. Rates in mm/year are scaled up from one cycle, so they are for comparing models, not for predicting service life.</li><li>In models 6 and 7 the rule for the film gives each height the right total wet time, but it can place the film too late after the water leaves. The film edge then rises for a while as the tide falls, which is not physical. The next version should track the time since each height was last exposed.</li><li>There is no independent measurement of how long real piles stay wet.</li><li>Only Fe(OH)₂ is considered, and the layer growth law needs a stricter mass balance before multi-cycle runs.</li><li>The scaling correction was checked against full scale for the base case, not for models 4 to 7.</li></ul>
+<p style="margin-top:28px">Next steps: couple the precipitation chemistry with the residual film over many tides, add microbial corrosion near low water, and measure wetness on a real pile.</p></div></section>
+</main>
+<footer id="contact"><div class="in"><h2>Questions about this work?</h2><p class="big"><a href="mailto:nguyenphamcaoquan@gmail.com">nguyenphamcaoquan@gmail.com</a></p><p><a href="../index.html">Back to all work</a></p></div></footer>
+</body></html>
