@@ -95,6 +95,11 @@ function banner(D, field) {
       g.drawImage(field, i * D.cols, y0, D.cols, y1 - y0, X(i) - sw / 2, Y(4), sw, Y(-1.6) - Y(4));
       g.globalAlpha = 1; g.strokeStyle = near > .5 ? '#fff' : '#ffffff66'; g.lineWidth = 1; g.strokeRect(X(i) - sw / 2 + .5, Y(4) + .5, sw - 1, h);
     }
+    const levels = (v, name, dy) => { // high and low water
+      g.setLineDash([7, 5]); g.strokeStyle = '#ffffffb0'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, Y(v)); g.lineTo(w, Y(v)); g.stroke(); g.setLineDash([]);
+      const x = X(0) + sw / 2 + 8; g.font = `600 ${w < 620 ? 13 : 15}px "Source Sans 3", system-ui, sans-serif`; g.textBaseline = 'middle';
+      const tw = g.measureText(name).width; g.fillStyle = '#04141dcc'; g.fillRect(x - 5, Y(v) + dy - 10, tw + 10, 20); g.fillStyle = '#fff'; g.fillText(name, x, Y(v) + dy + 1); };
+    levels(3.5, 'High water', 15); levels(0, 'Low water', w < 620 ? -15 : 15);
     path(); g.strokeStyle = '#d9f1ee'; g.lineWidth = 1.6; g.stroke();
     if (pos <= 12) { g.fillStyle = '#ff9a55'; g.beginPath(); g.arc(X(pos), Y(level(pos)), 5.5, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); }
   }
