@@ -71,5 +71,33 @@
   const move = e => { const y = geo?.inv(e.offsetY); hover = y >= D.ymin && y <= 4 ? y : null; draw(); };
   cv.onpointermove = move; cv.onpointerdown = move; cv.onpointerleave = () => { hover = null; draw(); };
   const ro = new ResizeObserver(draw); ro.observe(cv);
-  Promise.all([load('film'), load('base')]).then(() => { set(6); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) run(true); });
+  Promise.all([load('film'), load('base')]).then(() => { banner(D, frames.film); set(6); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) run(true); });
+}
+
+// Page banner: the same saved oxygen fields, one strip for every two hours of the tide.
+function banner(D, field) {
+  const cv = document.getElementById('banner'); if (!cv) return;
+  const g = cv.getContext('2d'), W12 = D.water, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const level = t => { const i = Math.min(11, Math.floor(t)), f = t - i, p = k => W12[Math.max(0, Math.min(12, k))]; // smooth curve through the saved levels
+    const a = p(i - 1), b = p(i), c = p(i + 1), d = p(i + 2); return b + .5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a))); };
+  let pos = still ? 12.5 : 0, t0 = 0;
+  function draw() {
+    const w = cv.clientWidth, h = cv.clientHeight, r = devicePixelRatio || 1; if (!w) return;
+    cv.width = w * r; cv.height = h * r; g.setTransform(r, 0, 0, r, 0, 0);
+    const top = w < 620 ? 104 : 78, u = (h - top) / 5.6, Y = v => top + (4 - v) * u, m = Math.max(26, w * .035), X = t => m + t / 12 * (w - 2 * m), sw = Math.max(9, 9 * u / 18);
+    let q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#04141d'); q.addColorStop(1, '#0a4656'); g.fillStyle = q; g.fillRect(0, 0, w, h);
+    const path = () => { g.beginPath(); g.moveTo(0, Y(W12[0])); for (let t = 0; t <= 12; t += .1) g.lineTo(X(t), Y(level(t))); g.lineTo(w, Y(W12[12])); };
+    path(); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); q = g.createLinearGradient(0, Y(3.5), 0, h); q.addColorStop(0, '#2a92ab99'); q.addColorStop(1, '#0a465633'); g.fillStyle = q; g.fill();
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    const y0 = (D.ymax - 4) / (D.ymax - D.ymin) * D.rows, y1 = (D.ymax + 1.6) / (D.ymax - D.ymin) * D.rows;
+    for (let i = 0; i < 13; i++) {
+      const near = Math.max(0, 1 - Math.abs(pos - i)); g.globalAlpha = still || pos > 12 ? 1 : .62 + .38 * near;
+      g.drawImage(field, i * D.cols, y0, D.cols, y1 - y0, X(i) - sw / 2, Y(4), sw, Y(-1.6) - Y(4));
+      g.globalAlpha = 1; g.strokeStyle = near > .5 ? '#fff' : '#ffffff66'; g.lineWidth = 1; g.strokeRect(X(i) - sw / 2 + .5, Y(4) + .5, sw - 1, h);
+    }
+    path(); g.strokeStyle = '#d9f1ee'; g.lineWidth = 1.6; g.stroke();
+    if (pos <= 12) { g.fillStyle = '#ff9a55'; g.beginPath(); g.arc(X(pos), Y(level(pos)), 5.5, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); }
+  }
+  const tick = t => { t0 ||= t; pos = (t - t0) / 1300; draw(); if (pos <= 12) requestAnimationFrame(tick); }; // one pass, then it rests
+  new ResizeObserver(draw).observe(cv); still ? draw() : requestAnimationFrame(tick);
 }
